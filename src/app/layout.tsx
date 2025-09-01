@@ -5,7 +5,7 @@ import './globals.css'
 const quickSand = Quicksand({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Real State - TarreDev',
+  title: 'Real State - Diana',
   description: 'Aplicación creada del video de Youtube de TarreDev',
 }
 

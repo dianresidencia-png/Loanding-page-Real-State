@@ -1,6 +1,7 @@
 export function formatPrice(price: number) {
-  return Number(price).toLocaleString("es-ES", {
+  return Number(price).toLocaleString("es-MX", {
     style: "currency",
-    currency: "EUR",
+    currency: "MXN",
+    minimumFractionDigits: 0,
   });
 }

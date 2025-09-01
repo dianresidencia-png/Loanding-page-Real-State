@@ -1,5 +1,34 @@
+import { Navigation, Scrollbar } from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/react'
+
+import 'swiper/css'
+import 'swiper/css/navigation'
+import 'swiper/css/scrollbar'
+import { sliderDataImages } from '../Slider/Slider.data'
+import Image from 'next/image'
+
 export function Slider() {
-    return (
-        <p>Slide </p>
-    )
+  return (
+    <Swiper
+      slidesPerView={2.5}
+      spaceBetween={25}
+      pagination={{ clickable: true }}
+      modules={[Navigation, Scrollbar]}
+      className='h-[200px] md:h-[320px] w-[300px] md:w-[500px]'
+      grabCursor={true}
+    >
+      {sliderDataImages.map(({ id, urlImage }) => (
+        <SwiperSlide key={id}>
+          <Image
+            src={`/assets/houses/${urlImage}`}
+            alt="House"
+            width={200}
+            height={700}
+            className='w-auto h-auto rounded-xl'
+            style={{ objectFit: 'cover' }}
+          />
+        </SwiperSlide>
+      ))}
+    </Swiper>
+  )
 }
